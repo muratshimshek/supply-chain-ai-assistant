@@ -1,0 +1,3 @@
+-r requirements.txt
+# Chrome DevTools connection for the optional browser smoke test
+websockets==17.4

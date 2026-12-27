@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; frame-src blob:; base-uri 'none'; form-action 'none'">
+<title>Supply Chain AI Assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="box" viewBox="0 0 24 24"><path d="M12 2 22 7.5v10L12 23 2 17.5v-10Z M2 7.5l10 5.6 10-5.6M12 13v10M7 5l10 5.4v4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q11 13 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1v7m-3.5-3.5h7"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h4"/></symbol>
+</svg>
+<main id="login">
+<section class="hero">
+<div class="brand"><svg><use href="#box"/></svg> Supply Chain</div>
+<div class="intro"><h1>Supply Chain<br><span>AI Assistant</span></h1>
+<p>Explore inventory, analyze sales, and manage stock reports in one workspace.</p></div>
+<svg class="network" viewBox="0 0 560 300" aria-hidden="true">
+<defs>
+<pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0 0 72 36M72 0 0 36" stroke="#71eada" opacity=".14"/></pattern>
+<linearGradient id="face" x2="0" y2="1"><stop stop-color="#21beae"/><stop offset="1" stop-color="#0a656b"/></linearGradient>
+<g id="parcel" stroke="#91fff0" stroke-linejoin="round">
+<path d="M-50-26 0-52 50-26 0 0Z" fill="#52dfc6"/>
+<path d="M-50-26 0 0V56L-50 30Z" fill="url(#face)"/>
+<path d="M50-26 0 0V56L50 30Z" fill="#0b575f"/>
+<path d="M-31-36 19-10V8L30 2V-16L-20-42Z" fill="#c2fff2"/>
+<path d="M-42 14l14 7m-14-1 9 4" stroke-width="3"/>
+</g>
+<g id="node"><ellipse rx="13" ry="7" fill="#10555c" stroke="#68edd7"/><ellipse rx="6" ry="3" fill="#81ffe2"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h560v300H0z"/>
+<path d="M0 198 108 144 288 234 468 144 560 190M72 270 432 90 560 154M0 108 180 198 360 288" fill="none" stroke="#54eed3" stroke-width="2" stroke-dasharray="5 5"/>
+<use href="#node" x="180" y="198"/><use href="#node" x="360" y="198"/><use href="#node" x="432" y="90"/><use href="#node" x="72" y="270"/>
+<path d="M160 152 270 96 380 152 270 210Z" fill="#13777a" stroke="#65fce2"/>
+<use href="#parcel" transform="translate(270 91) scale(1.38)"/>
+<use href="#parcel" transform="translate(92 105) scale(.64)"/>
+<use href="#parcel" transform="translate(457 201) scale(.8)"/>
+</svg>
+</section>
+<section class="entry">
+<form id="signin" method="post">
+<h2>Welcome back</h2><p>Sign in to your workspace</p>
+<label for="username">Username</label>
+<div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>
+<input id="username" autocomplete="username" placeholder="Enter your username" required></div>
+<label for="password">Password</label>
+<div class="field"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+<input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+<button id="reveal" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 12Q12-4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/><path hidden id="slash" d="M3 3l18 18"/></svg></button></div>
+<button class="primary" id="submitLogin">Sign in <svg><use href="#arrow"/></svg></button>
+<div role="alert" id="loginError"></div>
+</form></section>
+</main>
+<main id="workspace" hidden>
+<aside>
+<div class="brand"><svg><use href="#box"/></svg> Supply Chain</div>
+<nav><button aria-pressed="true" id="chatTab"><svg><use href="#spark"/></svg>AI Assistant</button>
+<button aria-pressed="false" id="reportTab"><svg><use href="#doc"/></svg>Reports</button></nav>
+<section class="profile"><strong id="name"></strong><div id="role"></div>
+<div class="scope">Country <b id="country"></b></div><div class="scope">Warehouse <b id="warehouse"></b></div></section>
+<button id="logout">Sign out <svg><use href="#arrow"/></svg></button>
+</aside>
+<section id="chat">
+<header>AI Assistant <button id="clear">New chat ＋</button></header>
+<div id="scroll">
+<div id="welcome"><svg><use href="#spark"/></svg><h2>How can I help?</h2><p>Ask about inventory, sales, or stock policies.</p>
+<div class="suggestions"><button>Check inventory</button><button>Analyze sales</button><button>Review stock policy</button></div></div>
+<div id="messages" role="log"></div></div>
+<form id="composer"><textarea id="message" maxlength="4000" rows="2" required aria-label="Message" placeholder="Ask the Supply Chain AI Assistant…"></textarea><button class="primary" id="send" aria-label="Send message"><svg><use href="#arrow"/></svg></button></form>
+<small>Enter to send · Shift + Enter for a new line</small>
+</section>
+<section id="reports" hidden>
+<header>Reports</header>
+<div class="pad">
+<form id="create"><h3>Create stock report</h3>
+<div class="row"><label>Warehouse code<input id="code" required></label><label>Sales days<input id="days" type="number" min="1" max="365" value="30" required></label><button class="primary">Create report</button></div></form>
+<form id="lookup" class="row"><label>Track by report ID<input id="reportId" placeholder="stock-report-…" required></label><button>Track report</button></form>
+<section id="pins" hidden><h3>Tracked reports</h3><div id="tracked"></div></section>
+<div class="scope"><h3>Accessible reports</h3><button id="refresh">Refresh</button></div>
+<p>Updates every 10 seconds. Filters apply to this page only.</p>
+<div class="toolbar">
+<label>Status <select id="filter"><option value="">All statuses</option></select></label>
+<div class="scope"><button id="previous">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</div>
+<p id="notice" role="status"></p>
+<div id="cards"></div>
+</div></section>
+</main>
+<dialog id="decision" aria-labelledby="decisionTitle" aria-describedby="details">
+<h3 id="decisionTitle"></h3><p id="details"></p>
+<div class="actions"><button id="cancel" autofocus>Cancel</button><button id="confirm">Confirm</button></div>
+</dialog>
+<dialog id="preview" aria-labelledby="pdfTitle">
+<div class="scope"><h3 id="pdfTitle">PDF preview</h3><button id="closePdf" autofocus>Close</button></div>
+<p id="filename"></p>
+<iframe id="pdf" title="Stock report PDF"></iframe>
+<a id="save">Download PDF</a>
+</dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+</body></html>

@@ -1,0 +1,27 @@
+Inventory Management Policy
+Version: 1.0
+Status: Active
+
+POL-001: Industrial Bearings (PRD-001)
+Target stock coverage: 30 days.
+
+POL-002: Hydraulic Filters (PRD-002)
+Target stock coverage: 45 days.
+
+POL-003: Drive Belts (PRD-003)
+Target stock coverage: 30 days.
+
+POL-004: Electrical Connectors (PRD-004)
+Target stock coverage: 60 days.
+
+POL-005: Pressure Sensors (PRD-005)
+Target stock coverage: 15 days.
+
+POL-006: Replenishment Calculation
+Replenishment quantity must be calculated using historical
+daily demand, target stock coverage and current inventory.
+Negative replenishment quantities must be treated as zero.
+
+POL-007: Approval Requirement
+All replenishment recommendations must be reviewed and
+approved by an authorized manager before external execution.

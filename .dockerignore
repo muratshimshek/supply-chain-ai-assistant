@@ -1,0 +1,17 @@
+**
+!requirements.txt
+!*.py
+!agent_registry.json
+!alembic.ini
+!migrations/
+!migrations/**
+!static/
+!static/**
+!scripts/
+!scripts/*.py
+!documents/
+!documents/inventory_policy.txt
+**/__pycache__/
+**/*.pyc
+test_*.py
+**/.env*

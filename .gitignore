@@ -1,0 +1,40 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+secrets/
+# Generated business artifacts
+data/
+reports/
+outbox/
+*.db
+*.db-*
+*.sqlite*
+*.pdf
+*.eml
+*.log
+*.bak
+*.dump
+# Python, tooling and editor state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
